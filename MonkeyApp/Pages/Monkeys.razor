@@ -1,0 +1,66 @@
+@page "/monkeys"
+@using MonkeyApp.Models
+
+<PageTitle>Monkeys</PageTitle>
+
+<div class="monkeys-container">
+    @if (monkeys.Count == 0)
+    {
+        <div class="no-monkeys">
+            <p>No monkeys found</p>
+            <a href="https://www.monkeyworld.org/" target="_blank" class="more-link">
+                More Monkeys on this link
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="monkey-cards">
+            @foreach (var monkey in monkeys)
+            {
+                <div class="monkey-card">
+                    <img src="@monkey.Image" alt="@monkey.Name" class="monkey-image" />
+                    <div class="monkey-info">
+                        <h3>@monkey.Name</h3>
+                        <p><strong>Location:</strong> @monkey.Location</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="more-monkeys">
+            <a href="https://www.monkeyworld.org/" target="_blank" class="more-link">
+                More Monkeys on this link
+            </a>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Monkey> monkeys = new();
+
+    protected override void OnInitialized()
+    {
+        // Initialize the list of monkeys
+        monkeys = new List<Monkey>
+        {
+            new Monkey 
+            { 
+                Name = "Baboon", 
+                Location = "Africa & Asia",
+                Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+            },
+            new Monkey 
+            { 
+                Name = "Capuchin Monkey", 
+                Location = "Central & South America",
+                Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+            },
+            new Monkey 
+            { 
+                Name = "Blue Monkey", 
+                Location = "Central and East Africa",
+                Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+            }
+        };
+    }
+}

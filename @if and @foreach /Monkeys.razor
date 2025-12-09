@@ -1,0 +1,133 @@
+@page "/monkeys"
+@using MonkeysApp
+
+<h3>Monkeys Around the World</h3>
+
+@if (monkeys == null || monkeys.Count == 0)
+{
+    <div class="no-monkeys">
+        <p>No monkeys found</p>
+    </div>
+}
+else
+{
+    <div class="more-monkeys-link">
+        <a href="https://www.monkeyworld.org/" target="_blank">More Monkeys on this link</a>
+    </div>
+    <div class="monkeys-container">
+        @foreach (var monkey in monkeys)
+        {
+            <div class="monkey-card">
+                @if (!string.IsNullOrEmpty(monkey.Image))
+                {
+                    <img src="@monkey.Image" alt="@monkey.Name" class="monkey-image" />
+                }
+                else
+                {
+                    <div class="monkey-image-placeholder">No Image Available</div>
+                }
+                
+                <div class="monkey-details">
+                    <h4>@monkey.Name</h4>
+                    <p class="location">
+                        <strong>Location:</strong> @monkey.Location
+                    </p>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<Monkey> monkeys = new List<Monkey>
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg"
+        }
+    };
+}
+
+<style>
+    .monkeys-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .monkey-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        background-color: #fff;
+    }
+
+    .monkey-image {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 4px;
+        margin-bottom: 10px;
+    }
+
+    .monkey-image-placeholder {
+        width: 100%;
+        max-width: 400px;
+        height: 200px;
+        background-color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        color: #666;
+    }
+
+    .monkey-details h4 {
+        margin: 10px 0 5px 0;
+        color: #333;
+    }
+
+    .no-monkeys {
+        text-align: center;
+        padding: 40px;
+        font-size: 1.2em;
+        color: #666;
+    }
+
+    .more-monkeys-link {
+        text-align: center;
+        margin: 20px 0;
+    }
+    
+    .more-monkeys-link a {
+        color: #007bff;
+        text-decoration: none;
+    }
+    
+    .more-monkeys-link a:hover {
+        text-decoration: underline;
+    }
+
+    .monkey-details .location {
+        margin: 5px 0;
+        color: #666;
+    }
+</style>
+
